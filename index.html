@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGG Advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f0f1a; --s1:#16162a; --s2:#1e1e35; --s3:#252540;
+  --b:rgba(255,255,255,.08); --bh:rgba(255,255,255,.18);
+  --gold:#d4a017; --gold-d:#8a6a0f; --gold-bg:rgba(212,160,23,.12); --gold-bgh:rgba(212,160,23,.2);
+  --tx:#f0ede4; --tx2:#9994b0; --txm:#5e5a78;
+  --green:#4ade80; --gbg:rgba(74,222,128,.1);
+  --red:#f87171;   --rbg:rgba(248,113,113,.1);
+  --blue:#60a5fa;  --bbg:rgba(96,165,250,.1);
+  --purple:#a78bfa;--pbg:rgba(167,139,250,.1);
+  --teal:#2dd4bf;  --tbg:rgba(45,212,191,.1);
+  --r:10px; --f:'Space Grotesk',sans-serif; --fm:'Space Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.4rem;border-bottom:1px solid var(--b);background:var(--s1);position:sticky;top:0;z-index:100;gap:1rem}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1rem;color:var(--gold);white-space:nowrap}
+.logo-ic{width:28px;height:28px;background:var(--gold-bg);border:1px solid var(--gold-d);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.logo sub{color:var(--tx2);font-weight:400;font-size:.75rem}
+.hdr-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:.7rem;padding:3px 9px;border-radius:20px;background:var(--s2);border:1px solid var(--b);color:var(--txm);white-space:nowrap}
+.pill.ok{color:var(--green);border-color:rgba(74,222,128,.25);background:var(--gbg)}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 50px)}
+.side{background:var(--s1);border-right:1px solid var(--b);padding:.9rem;display:flex;flex-direction:column;gap:.85rem;overflow-y:auto;max-height:calc(100vh - 50px);position:sticky;top:50px}
+.main{padding:1.1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.9rem}
+
+/* TYPOGRAPHY */
+.lbl{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txm);margin-bottom:.4rem}
+.flbl{font-size:.72rem;color:var(--tx2);font-weight:500;margin-bottom:3px}
+hr.div{border:none;border-top:1px solid var(--b)}
+
+/* UPLOAD */
+.drop{border:1.5px dashed var(--bh);border-radius:var(--r);padding:.9rem;text-align:center;cursor:pointer;transition:all .2s}
+.drop:hover,.drop.ov{border-color:var(--gold);background:var(--gold-bg)}
+.drop p{font-size:.75rem;color:var(--tx2);line-height:1.5}
+.drop strong{color:var(--gold)}
+.drop input{display:none}
+.drop .di{font-size:1.4rem;margin-bottom:.3rem}
+.coll-ok{background:var(--gbg);border:1px solid rgba(74,222,128,.2);border-radius:var(--r);padding:.6rem .8rem;font-size:.76rem;color:var(--green);display:flex;align-items:center;gap:7px}
+.coll-ok .ci{font-size:.9rem}
+.coll-ok .cd{flex:1}
+.coll-ok .cn{font-weight:600}
+.coll-ok .cc{color:rgba(74,222,128,.6);font-size:.68rem}
+.clr{background:none;border:none;color:rgba(74,222,128,.4);cursor:pointer;font-size:.7rem;padding:2px 5px;border-radius:4px;transition:all .2s;font-family:var(--f)}
+.clr:hover{color:var(--red);background:var(--rbg)}
+.coll-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:.5rem}
+.cs{background:var(--s2);border-radius:7px;padding:.45rem .5rem;text-align:center}
+.cs-n{font-family:var(--fm);font-size:1rem;font-weight:700;color:var(--gold)}
+.cs-l{font-size:.58rem;color:var(--txm);margin-top:1px;text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
+
+/* SOURCE TOGGLE */
+.src-row{display:flex;border:1px solid var(--bh);border-radius:8px;overflow:hidden}
+.src-btn{flex:1;padding:.4rem .2rem;font-size:.71rem;font-weight:600;font-family:var(--f);background:var(--s2);border:none;color:var(--txm);cursor:pointer;transition:all .15s;border-right:1px solid var(--bh)}
+.src-btn:last-child{border-right:none}
+.src-btn.on{background:var(--gold-bg);color:var(--gold)}
+
+/* PLAYER GRID */
+.pl-wrap{display:flex;flex-direction:column;gap:5px}
+.pl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pl-btn{padding:5px 2px;border-radius:7px;font-size:.73rem;font-weight:600;cursor:pointer;border:1px solid var(--bh);background:var(--s2);color:var(--tx2);transition:all .15s;text-align:center;font-family:var(--f)}
+.pl-btn:hover{border-color:var(--gold-d);color:var(--gold)}
+.pl-btn.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+.best-row{display:flex;align-items:center;gap:7px;margin-top:3px}
+.best-row label{font-size:.7rem;color:var(--tx2);cursor:pointer;display:flex;align-items:center;gap:5px;user-select:none}
+.best-row input[type=checkbox]{accent-color:var(--gold);width:13px;height:13px;cursor:pointer;flex-shrink:0}
+.best-hint{font-size:.63rem;color:var(--txm);line-height:1.3}
+
+/* TIME */
+.time-wrap{display:flex;flex-direction:column;gap:5px}
+.range-row{display:flex;align-items:center;gap:7px}
+.range-lbl{font-size:.68rem;color:var(--tx2);min-width:2.6rem}
+input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--s3);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid var(--bg)}
+.range-val{font-size:.7rem;font-family:var(--fm);color:var(--gold);min-width:2.5rem;text-align:right}
+
+/* CHIPS */
+.chip-row{display:flex;gap:4px;flex-wrap:wrap}
+.chip{padding:3px 9px;border-radius:20px;font-size:.69rem;font-weight:500;cursor:pointer;border:1px solid var(--bh);background:var(--s2);color:var(--tx2);transition:all .15s;user-select:none;white-space:nowrap}
+.chip:hover{border-color:var(--gold-d);color:var(--gold)}
+.chip.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+
+/* SELECT */
+select{background:var(--s2);border:1px solid var(--bh);border-radius:7px;color:var(--tx);font-family:var(--f);font-size:.76rem;padding:.38rem .6rem;outline:none;cursor:pointer;width:100%;transition:border-color .2s}
+select:focus{border-color:var(--gold)}
+
+/* APPLY BTN */
+.btn-apply{width:100%;padding:.62rem;background:var(--gold);color:#0f0f1a;border:none;border-radius:var(--r);font-family:var(--f);font-weight:700;font-size:.83rem;cursor:pointer;transition:all .2s;letter-spacing:.02em;margin-top:.1rem}
+.btn-apply:hover{background:#e6b01e;transform:translateY(-1px)}
+.btn-apply:active{transform:none}
+
+/* RESULTS HEADER */
+.res-hdr{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.res-hdr h2{font-size:.92rem;font-weight:600;color:var(--gold)}
+.res-meta{font-size:.7rem;color:var(--txm)}
+
+/* ACTIVE FILTER TAGS */
+.active-tags{display:flex;gap:5px;flex-wrap:wrap;padding:.5rem .7rem;background:var(--s1);border:1px solid var(--b);border-radius:8px}
+.at{font-size:.68rem;padding:2px 8px;border-radius:10px;background:var(--s2);border:1px solid var(--bh);color:var(--tx2)}
+.at.active{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+
+/* CARDS GRID */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.65rem}
+
+/* GAME CARD */
+.gc{background:var(--s1);border:1px solid var(--b);border-radius:11px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s}
+.gc:hover{border-color:var(--bh)}
+.gc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.gc-left{flex:1;min-width:0}
+.gc-name{font-weight:600;font-size:.88rem;color:var(--tx);line-height:1.25}
+.gc-sub{font-size:.65rem;color:var(--txm);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
+.gc-score{font-family:var(--fm);font-size:1.25rem;font-weight:700;line-height:1;text-align:right;flex-shrink:0}
+.gc-score.sh{color:var(--green)}
+.gc-score.sm{color:var(--gold)}
+.gc-score.sl{color:var(--tx2)}
+.gc-score sub{font-size:.52rem;color:var(--txm);display:block;text-align:right;margin-top:1px;font-family:var(--f)}
+.gc-tags{display:flex;flex-wrap:wrap;gap:3px}
+.tag{font-size:.63rem;padding:2px 7px;border-radius:9px;font-weight:500;white-space:nowrap}
+.t-p{background:var(--bbg);color:var(--blue)}
+.t-t{background:var(--pbg);color:var(--purple)}
+.t-w{background:var(--gold-bg);color:var(--gold)}
+.t-r{background:var(--gbg);color:var(--green)}
+.t-b{background:var(--s2);color:var(--tx2);border:1px solid var(--b)}
+.t-best{background:var(--gold-bgh);color:var(--gold);border:1px solid rgba(212,160,23,.35)}
+.t-fam{background:var(--tbg);color:var(--teal)}
+.t-lang{background:var(--gbg);color:var(--green)}
+.t-exp{background:var(--s3);color:var(--txm);border:1px solid var(--b)}
+.gc-note{font-size:.67rem;color:var(--txm);font-style:italic;line-height:1.4;border-top:1px solid var(--b);padding-top:.4rem}
+
+/* EMPTY */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:3rem;gap:.9rem;opacity:.5}
+.empty .ei{font-size:2.4rem}
+.empty h2{font-size:.95rem;font-weight:500;color:var(--tx2)}
+.empty p{font-size:.78rem;color:var(--txm);max-width:300px;line-height:1.6}
+
+/* NO RESULTS */
+.no-res{background:var(--rbg);border:1px solid rgba(248,113,113,.15);border-radius:var(--r);padding:.9rem 1.1rem;font-size:.81rem;color:var(--red);line-height:1.6}
+
+/* SECTION EXPANDER */
+.sec-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.sec-head .arr{font-size:.65rem;color:var(--txm);transition:transform .2s}
+.sec-head.open .arr{transform:rotate(180deg)}
+.sec-body{display:flex;flex-direction:column;gap:.5rem}
+.sec-body.hidden{display:none}
+
+@media(max-width:680px){
+  .app{grid-template-columns:1fr}
+  .side{max-height:none;position:static;border-right:none;border-bottom:1px solid var(--b)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-ic">🎲</div>
+    BGG Advisor <sub>/ filtro</sub>
+  </div>
+  <div class="hdr-pills">
+    <div class="pill" id="pTotal">sem coleção</div>
+    <div class="pill" id="pSolo" style="display:none"></div>
+    <div class="pill" id="pFamily" style="display:none"></div>
+  </div>
+</header>
+
+<div class="app">
+<aside class="side">
+
+  <!-- UPLOAD -->
+  <div>
+    <div class="lbl">Coleção BGG</div>
+    <div id="dropZone" class="drop">
+      <div class="di">📦</div>
+      <p><strong>Arrasta o CSV aqui</strong><br>ou clica para selecionar<br><span style="font-size:.67rem;color:var(--txm)">BGG → My Collection → Export</span></p>
+      <input type="file" id="fileIn" accept=".csv">
+    </div>
+    <div id="collOk" style="display:none">
+      <div class="coll-ok">
+        <div class="ci">✅</div>
+        <div class="cd">
+          <div class="cn" id="collName"></div>
+          <div class="cc" id="collCount"></div>
+        </div>
+        <button class="clr" id="clrBtn">limpar</button>
+      </div>
+      <div class="coll-stats" id="collStats"></div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- SOURCE -->
+  <div>
+    <div class="flbl">Mostrar</div>
+    <div class="src-row" id="srcRow">
+      <button class="src-btn on" data-src="own">Coleção</button>
+      <button class="src-btn" data-src="wish">Wishlist</button>
+      <button class="src-btn" data-src="all">Tudo</button>
+    </div>
+  </div>
+
+  <!-- PLAYERS -->
+  <div class="pl-wrap">
+    <div class="flbl">Número de jogadores</div>
+    <div class="pl-grid" id="plGrid">
+      <button class="pl-btn" data-p="1">Solo</button>
+      <button class="pl-btn" data-p="2">2</button>
+      <button class="pl-btn" data-p="3">3</button>
+      <button class="pl-btn" data-p="4">4</button>
+      <button class="pl-btn" data-p="5">5</button>
+      <button class="pl-btn" data-p="6+">6+</button>
+    </div>
+    <div class="best-row">
+      <label>
+        <input type="checkbox" id="bestOnly">
+        Apenas "Best at" este número
+      </label>
+    </div>
+    <div class="best-hint">Sem seleção = todos os jogos. "Best at" filtra pelos votados como melhor nessa contagem pela comunidade BGG.</div>
+  </div>
+
+  <!-- TIME -->
+  <div>
+    <div class="flbl">Tempo de jogo (min)</div>
+    <div class="time-wrap">
+      <div class="range-row">
+        <span class="range-lbl">Mínimo</span>
+        <input type="range" id="tMin" min="0" max="180" step="15" value="0">
+        <span class="range-val" id="tMinV">0</span>
+      </div>
+      <div class="range-row">
+        <span class="range-lbl">Máximo</span>
+        <input type="range" id="tMax" min="15" max="180" step="15" value="180">
+        <span class="range-val" id="tMaxV">180+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEIGHT -->
+  <div>
+    <div class="flbl">Complexidade</div>
+    <div class="chip-row" id="weightChips">
+      <div class="chip on" data-w="light">🟢 Leve</div>
+      <div class="chip on" data-w="med">🟡 Médio</div>
+      <div class="chip on" data-w="heavy">🔴 Heavy</div>
+    </div>
+  </div>
+
+  <!-- EXTRA FILTERS -->
+  <div>
+    <div class="flbl">Características</div>
+    <div class="chip-row" id="extraChips">
+      <div class="chip" data-x="family">👨‍👩‍👧 Família</div>
+      <div class="chip" data-x="langfree">🌍 Sem idioma</div>
+      <div class="chip" data-x="solo">🎯 Solo</div>
+      <div class="chip" data-x="coop">🤝 Cooperativo</div>
+      <div class="chip" data-x="standalone">📦 Base</div>
+      <div class="chip" data-x="expansion">🔧 Expansão</div>
+      <div class="chip" data-x="played">✅ Já jogado</div>
+      <div class="chip" data-x="notplayed">🆕 Nunca jogado</div>
+      <div class="chip" data-x="rated">⭐ Com rating</div>
+    </div>
+    <div style="font-size:.62rem;color:var(--txm);margin-top:4px;line-height:1.4">
+      Família = idade BGG ≤8 · Sem idioma = sem texto necessário · Cooperativo = inclui "cooperative" no nome ou é solo
+    </div>
+  </div>
+
+  <!-- SORT -->
+  <div>
+    <div class="flbl">Ordenar por</div>
+    <select id="sortSel">
+      <option value="bgg">Rating BGG</option>
+      <option value="user">Teu rating</option>
+      <option value="rank">Rank BGG</option>
+      <option value="plays">Mais jogados</option>
+      <option value="time_asc">Tempo ↑</option>
+      <option value="time_desc">Tempo ↓</option>
+      <option value="weight_asc">Complexidade ↑</option>
+      <option value="weight_desc">Complexidade ↓</option>
+      <option value="name">Nome A→Z</option>
+    </select>
+  </div>
+
+  <button class="btn-apply" id="applyBtn">🔍 Filtrar jogos</button>
+
+</aside>
+
+<main class="main" id="mainArea">
+  <div class="empty" id="emptyState">
+    <div class="ei">🎲</div>
+    <h2>Carrega o teu CSV do BGG</h2>
+    <p>Exporta em boardgamegeek.com → My Collection → Export, arrasta o ficheiro e filtra a coleção.</p>
+  </div>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const qsa = (s, ctx=document) => [...ctx.querySelectorAll(s)];
+
+// ── STATE ──────────────────────────────────────────────────────────
+const S = {
+  games: [],
+  source: 'own',
+  players: new Set(),
+  bestOnly: false,
+  tMin: 0, tMax: 180,
+  weights: new Set(['light','med','heavy']),
+  extras: new Set(),
+  sort: 'bgg'
+};
+
+// ── CSV PARSING ────────────────────────────────────────────────────
+const dropZone = $('dropZone'), fileIn = $('fileIn');
+dropZone.addEventListener('click', () => fileIn.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('ov'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('ov'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('ov'); loadFile(e.dataTransfer.files[0]); });
+fileIn.addEventListener('change', () => loadFile(fileIn.files[0]));
+$('clrBtn').addEventListener('click', clearColl);
+
+function loadFile(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => parseCSV(e.target.result, f.name);
+  r.readAsText(f, 'UTF-8');
+}
+
+function csvLine(line) {
+  const res = []; let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+    else if (line[i] === ',' && !inQ) { res.push(cur); cur = ''; }
+    else cur += line[i];
+  }
+  res.push(cur); return res;
+}
+
+// Family-friendly age ranges from BGG
+const FAMILY_AGES = new Set(['4','4+','5+','6','6+','8','8+','4–12','5–12','4-12','5-12','6-12','5–8','4–8']);
+
+// Cooperative keyword detection in name
+const COOP_WORDS = ['cooperative','forbidden','pandemic','hanabi','ghost','spirit island','gloomhaven','arkham','betrayal','mysterium','horrified','tales from','legend of andor','legends of andor','dungeon'];
+
+function looksCooperative(name) {
+  const n = name.toLowerCase();
+  return COOP_WORDS.some(w => n.includes(w));
+}
+
+function parseCSV(text, filename) {
+  const lines = text.split('\n').filter(l => l.trim());
+  if (lines.length < 2) return;
+  const headers = csvLine(lines[0]).map(h => h.replace(/^"|"$/g,'').toLowerCase().trim());
+
+  const games = [];
+  for (let i = 1; i < lines.length; i++) {
+    const vals = csvLine(lines[i]);
+    const o = {};
+    headers.forEach((h, idx) => { o[h] = (vals[idx] || '').replace(/^"|"$/g,'').trim(); });
+
+    const minT  = parseInt(o.minplaytime || o.playingtime || 0) || 0;
+    const maxT  = parseInt(o.maxplaytime || o.playingtime || 0) || 0;
+    const w     = parseFloat(o.avgweight || 0) || 0;
+    const recP  = (o.bggrecplayers||'').split(',').map(s=>s.trim()).filter(Boolean).map(Number).filter(n=>!isNaN(n)&&n>0);
+    const bestP = (o.bggbestplayers||'').split(',').map(s=>s.trim()).filter(Boolean).map(Number).filter(n=>!isNaN(n)&&n>0);
+    const ageRaw = (o.bggrecagerange||'').trim();
+    const langDep= (o.bgglanguagedependence||'').trim();
+    const name  = o.objectname || o.name || '';
+
+    // Derived flags
+    const isFamily   = FAMILY_AGES.has(ageRaw);
+    const isLangFree = langDep === 'No necessary in-game text';
+    const isSolo     = recP.includes(1);
+    const isCoop     = looksCooperative(name) || isSolo; // solo games are often coop
+    const isExp      = (o.itemtype||'') === 'expansion';
+
+    const g = {
+      name,
+      id: o.objectid || '',
+      year: o.yearpublished || '',
+      own:  o.own === '1',
+      wish: o.wishlist === '1',
+      minPlayers: parseInt(o.minplayers||1)||1,
+      maxPlayers: parseInt(o.maxplayers||1)||1,
+      minTime: minT,
+      maxTime: maxT > 0 ? maxT : minT,
+      weight: w,
+      recPlayers: recP,
+      bestPlayers: bestP,
+      userRating: parseFloat(o.rating||0)||0,
+      bggRating:  parseFloat(o.baverage||0)||0,
+      avgRating:  parseFloat(o.average||0)||0,
+      rank:       parseInt(o.rank||99999)||99999,
+      numPlays:   parseInt(o.numplays||0)||0,
+      ageRange: ageRaw,
+      langDep,
+      isFamily, isLangFree, isSolo, isCoop, isExp,
+      comment: o.comment || ''
+    };
+    if (g.name) games.push(g);
+  }
+
+  S.games = games;
+  showCollLoaded(filename, games);
+  applyFilters();
+}
+
+function clearColl() {
+  S.games = [];
+  dropZone.style.display = '';
+  $('collOk').style.display = 'none';
+  $('pTotal').textContent = 'sem coleção'; $('pTotal').className = 'pill';
+  $('pSolo').style.display = 'none'; $('pFamily').style.display = 'none';
+  $('mainArea').innerHTML = `<div class="empty"><div class="ei">🎲</div><h2>Carrega o teu CSV do BGG</h2><p>Exporta em BGG → My Collection → Export.</p></div>`;
+}
+
+function showCollLoaded(filename, games) {
+  const owned    = games.filter(g => g.own);
+  const wish     = games.filter(g => g.wish);
+  const solo     = owned.filter(g => g.isSolo).length;
+  const family   = owned.filter(g => g.isFamily).length;
+  const exps     = owned.filter(g => g.isExp).length;
+  const langfree = owned.filter(g => g.isLangFree).length;
+
+  dropZone.style.display = 'none';
+  $('collOk').style.display = '';
+  $('collName').textContent = filename;
+  $('collCount').textContent = `${games.length} entradas · ${owned.length} possuídos · ${wish.length} wishlist`;
+  $('collStats').innerHTML = `
+    <div class="cs"><div class="cs-n">${owned.length}</div><div class="cs-l">Possuídos</div></div>
+    <div class="cs"><div class="cs-n">${solo}</div><div class="cs-l">Solo</div></div>
+    <div class="cs"><div class="cs-n">${family}</div><div class="cs-l">Família</div></div>
+    <div class="cs"><div class="cs-n">${langfree}</div><div class="cs-l">Sem idioma</div></div>`;
+
+  $('pTotal').textContent = `${owned.length} jogos`;
+  $('pTotal').className = 'pill ok';
+  $('pSolo').textContent = `${solo} solo`; $('pSolo').style.display = '';
+  $('pFamily').textContent = `${family} família`; $('pFamily').style.display = '';
+}
+
+// ── CONTROLS ───────────────────────────────────────────────────────
+// Source
+qsa('#srcRow .src-btn').forEach(b => b.addEventListener('click', () => {
+  qsa('#srcRow .src-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); S.source = b.dataset.src;
+}));
+
+// Players
+qsa('#plGrid .pl-btn').forEach(b => b.addEventListener('click', () => {
+  b.classList.toggle('on');
+  const p = b.dataset.p;
+  if (S.players.has(p)) S.players.delete(p); else S.players.add(p);
+}));
+
+// Best only checkbox
+$('bestOnly').addEventListener('change', e => { S.bestOnly = e.target.checked; });
+
+// Time sliders
+const tMinEl = $('tMin'), tMaxEl = $('tMax'), tMinV = $('tMinV'), tMaxV = $('tMaxV');
+function syncTime() {
+  let mn = parseInt(tMinEl.value), mx = parseInt(tMaxEl.value);
+  if (mn > mx) { if (this === tMinEl) tMaxEl.value = mn; else tMinEl.value = mx; mn = parseInt(tMinEl.value); mx = parseInt(tMaxEl.value); }
+  tMinV.textContent = mn; tMaxV.textContent = mx >= 180 ? '180+' : mx;
+  S.tMin = mn; S.tMax = mx;
+}
+tMinEl.addEventListener('input', syncTime); tMaxEl.addEventListener('input', syncTime);
+syncTime.call(tMinEl);
+
+// Weight chips
+qsa('#weightChips .chip').forEach(c => c.addEventListener('click', () => {
+  c.classList.toggle('on');
+  const w = c.dataset.w;
+  if (S.weights.has(w)) S.weights.delete(w); else S.weights.add(w);
+}));
+
+// Extra filter chips
+qsa('#extraChips .chip').forEach(c => c.addEventListener('click', () => {
+  c.classList.toggle('on');
+  const x = c.dataset.x;
+  if (S.extras.has(x)) S.extras.delete(x); else S.extras.add(x);
+}));
+
+// Sort
+$('sortSel').addEventListener('change', e => { S.sort = e.target.value; });
+
+// Apply
+$('applyBtn').addEventListener('click', applyFilters);
+
+// ── FILTER LOGIC ───────────────────────────────────────────────────
+function weightBand(w) {
+  if (!w || w <= 0) return 'med';
+  if (w < 2) return 'light';
+  if (w <= 3.5) return 'med';
+  return 'heavy';
+}
+
+function applyFilters() {
+  if (!S.games.length) return;
+
+  let pool = S.games.filter(g => {
+    if (S.source === 'own')  return g.own;
+    if (S.source === 'wish') return g.wish;
+    return g.own || g.wish;
+  });
+
+  // ── Players ─────────────────────────────────────────────────────
+  if (S.players.size > 0) {
+    pool = pool.filter(g => {
+      return [...S.players].some(p => {
+        if (p === '6+') {
+          // For best-only: check bestPlayers has ≥6
+          if (S.bestOnly) return g.bestPlayers.some(n => n >= 6);
+          return g.recPlayers.some(n => n >= 6) || g.maxPlayers >= 6;
+        }
+        const num = parseInt(p);
+        if (S.bestOnly) {
+          // Strict: must be in bggbestplayers
+          return g.bestPlayers.includes(num);
+        }
+        // Recommended: in bggrecplayers, or fallback to min/max range
+        if (g.recPlayers.length > 0) return g.recPlayers.includes(num);
+        return num >= g.minPlayers && num <= g.maxPlayers;
+      });
+    });
+  }
+
+  // ── Time ────────────────────────────────────────────────────────
+  const maxT = S.tMax >= 180 ? Infinity : S.tMax;
+  if (S.tMin > 0 || maxT < Infinity) {
+    pool = pool.filter(g => {
+      const hi = g.maxTime > 0 ? g.maxTime : g.minTime;
+      const lo = g.minTime > 0 ? g.minTime : g.maxTime;
+      if (!hi && !lo) return true; // unknown time: keep
+      if (maxT < Infinity && lo > maxT) return false; // starts after our max
+      if (hi > 0 && hi < S.tMin) return false;       // ends before our min
+      return true;
+    });
+  }
+
+  // ── Weight ──────────────────────────────────────────────────────
+  if (S.weights.size < 3) {
+    pool = pool.filter(g => S.weights.has(weightBand(g.weight)));
+  }
+
+  // ── Extras ──────────────────────────────────────────────────────
+  for (const x of S.extras) {
+    switch (x) {
+      case 'family':    pool = pool.filter(g => g.isFamily); break;
+      case 'langfree':  pool = pool.filter(g => g.isLangFree); break;
+      case 'solo':      pool = pool.filter(g => g.isSolo); break;
+      case 'coop':      pool = pool.filter(g => g.isCoop); break;
+      case 'standalone':pool = pool.filter(g => !g.isExp); break;
+      case 'expansion': pool = pool.filter(g => g.isExp); break;
+      case 'played':    pool = pool.filter(g => g.numPlays > 0); break;
+      case 'notplayed': pool = pool.filter(g => g.numPlays === 0); break;
+      case 'rated':     pool = pool.filter(g => g.userRating > 0); break;
+    }
+  }
+
+  // ── Sort ────────────────────────────────────────────────────────
+  pool.sort((a, b) => {
+    switch (S.sort) {
+      case 'bgg':          return b.bggRating - a.bggRating;
+      case 'user':         return b.userRating - a.userRating;
+      case 'rank':         return a.rank - b.rank;
+      case 'plays':        return b.numPlays - a.numPlays;
+      case 'time_asc':     return (a.maxTime||a.minTime||999) - (b.maxTime||b.minTime||999);
+      case 'time_desc':    return (b.maxTime||b.minTime||0)   - (a.maxTime||a.minTime||0);
+      case 'weight_asc':   return (a.weight||0) - (b.weight||0);
+      case 'weight_desc':  return (b.weight||0) - (a.weight||0);
+      case 'name':         return a.name.localeCompare(b.name);
+      default: return 0;
+    }
+  });
+
+  renderResults(pool);
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────
+function renderResults(games) {
+  const main = $('mainArea');
+
+  // Filter summary
+  const parts = [];
+  if (S.players.size) {
+    const pStr = [...S.players].sort().join('/') + ' jogadores';
+    parts.push(S.bestOnly ? `★ Best at ${pStr}` : `👥 Rec. ${pStr}`);
+  }
+  if (S.tMax < 180 || S.tMin > 0) {
+    const lo = S.tMin > 0 ? S.tMin+'–' : '0–';
+    const hi = S.tMax >= 180 ? '∞' : S.tMax+'';
+    parts.push(`⏱ ${lo}${hi} min`);
+  }
+  if (S.weights.size < 3) parts.push('⚖️ ' + [...S.weights].join('+'));
+  for (const x of S.extras) {
+    const labels = {family:'👨‍👩‍👧 Família',langfree:'🌍 Sem idioma',solo:'🎯 Solo',coop:'🤝 Coop',standalone:'📦 Base',expansion:'🔧 Expansão',played:'✅ Jogado',notplayed:'🆕 Não jogado',rated:'⭐ Com rating'};
+    parts.push(labels[x]||x);
+  }
+  const filterLine = parts.length ? parts.join(' · ') : 'sem filtros ativos';
+
+  if (!games.length) {
+    main.innerHTML = `
+      <div class="res-hdr"><h2>Resultados</h2><div class="res-meta">${filterLine}</div></div>
+      <div class="no-res">Nenhum jogo corresponde a estes filtros.${S.bestOnly && S.players.size ? ' O modo "Best at" é mais restritivo — tenta desativá-lo.' : ' Tenta alargar os critérios.'}</div>`;
+    return;
+  }
+
+  main.innerHTML = `
+    <div class="res-hdr">
+      <h2>${games.length} jogo${games.length!==1?'s':''}</h2>
+      <div class="res-meta">${filterLine}</div>
+    </div>
+    <div class="cards" id="cardsGrid"></div>`;
+
+  // Render cards
+  const grid = $('cardsGrid');
+  games.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'gc';
+    el.innerHTML = buildCard(g);
+    grid.appendChild(el);
+  });
+}
+
+function buildCard(g) {
+  // Score
+  const score = g.userRating > 0 ? g.userRating : g.bggRating;
+  const sc = score >= 7.5 ? 'sh' : score >= 6 ? 'sm' : 'sl';
+  const slbl = g.userRating > 0 ? 'teu' : 'BGG';
+
+  // Time display
+  const timeStr = (() => {
+    if (g.minTime > 0 && g.maxTime > g.minTime) return `${g.minTime}–${g.maxTime} min`;
+    if (g.maxTime > 0) return `${g.maxTime} min`;
+    if (g.minTime > 0) return `${g.minTime} min`;
+    return '';
+  })();
+
+  // Players: show rec + best
+  const recStr = g.recPlayers.length ? g.recPlayers.join(',') : `${g.minPlayers}–${g.maxPlayers}`;
+  const bestStr = g.bestPlayers.length ? g.bestPlayers.join(',') : '';
+
+  // Weight label
+  const wb = weightBand(g.weight);
+  const wIcon = wb==='light'?'🟢':wb==='med'?'🟡':'🔴';
+  const wStr = g.weight > 0 ? `${wIcon} ${g.weight.toFixed(1)}` : '';
+
+  // Sub info
+  const subParts = [];
+  if (g.year) subParts.push(g.year);
+  if (g.ageRange) subParts.push(`${g.ageRange} anos`);
+  if (g.numPlays > 0) subParts.push(`${g.numPlays}× jogado`);
+
+  // Tags
+  const tags = [];
+  tags.push(`<span class="tag t-p">👥 Rec: ${recStr}</span>`);
+  if (bestStr) tags.push(`<span class="tag t-best">★ Best: ${bestStr}</span>`);
+  if (timeStr) tags.push(`<span class="tag t-t">⏱ ${timeStr}</span>`);
+  if (wStr)    tags.push(`<span class="tag t-w">${wStr}</span>`);
+  if (g.isFamily)   tags.push(`<span class="tag t-fam">👨‍👩‍👧 Família</span>`);
+  if (g.isLangFree) tags.push(`<span class="tag t-lang">🌍 Sem idioma</span>`);
+  if (g.isSolo)     tags.push(`<span class="tag t-p">🎯 Solo</span>`);
+  if (g.isCoop && !g.isSolo) tags.push(`<span class="tag t-p">🤝 Coop</span>`);
+  if (g.isExp)      tags.push(`<span class="tag t-exp">🔧 Expansão</span>`);
+  if (!g.own && g.wish) tags.push(`<span class="tag t-b">🛒 Wishlist</span>`);
+
+  // Language dependence warning
+  const langWarn = !g.isLangFree && g.langDep ? `<div class="gc-note">📖 ${g.langDep}</div>` : '';
+
+  return `
+    <div class="gc-top">
+      <div class="gc-left">
+        <div class="gc-name">${g.name}</div>
+        ${subParts.length ? `<div class="gc-sub">${subParts.map(p=>`<span>${p}</span>`).join('')}</div>` : ''}
+      </div>
+      ${score > 0 ? `<div class="gc-score ${sc}">${score.toFixed(1)}<sub>${slbl}</sub></div>` : ''}
+    </div>
+    <div class="gc-tags">${tags.join('')}</div>
+    ${langWarn}`;
+}
+</script>
+</body>
+</html>
