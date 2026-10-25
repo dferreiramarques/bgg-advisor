@@ -113,7 +113,7 @@ select:focus{border-color:var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.65rem}
 
 /* GAME CARD */
-.gc{background:var(--s1);border:1px solid var(--b);border-radius:11px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s}
+.gc{background:var(--s1);border:1px solid var(--b);border-radius:11px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s;cursor:pointer}
 .gc:hover{border-color:var(--bh)}
 .gc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
 .gc-left{flex:1;min-width:0}
@@ -153,6 +153,59 @@ select:focus{border-color:var(--gold)}
 .sec-body{display:flex;flex-direction:column;gap:.5rem}
 .sec-body.hidden{display:none}
 
+/* PEOPLE & GROUPS */
+.pl-list{display:flex;flex-direction:column;gap:3px}
+.pg-row{display:flex;align-items:center;gap:4px}
+.pg-chip{flex:1;display:flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid var(--bh);border-radius:7px;background:var(--s2);color:var(--tx2);cursor:pointer;font-size:.72rem;font-weight:600;transition:all .15s;user-select:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-chip:hover{border-color:var(--gold-d);color:var(--gold)}
+.pg-chip.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+.pg-chip small{color:var(--txm);font-weight:400;margin-left:auto}
+.pg-chip.on small{color:rgba(212,160,23,.7)}
+.pg-x{background:none;border:none;color:var(--txm);cursor:pointer;font-size:.72rem;padding:2px 4px;border-radius:4px;flex-shrink:0}
+.pg-x:hover{color:var(--red);background:var(--rbg)}
+.add-row{display:flex;gap:4px;margin-top:5px}
+.add-row input{flex:1;background:var(--s2);border:1px solid var(--bh);border-radius:7px;color:var(--tx);font-family:var(--f);font-size:.74rem;padding:.34rem .55rem;outline:none;min-width:0}
+.add-row input:focus{border-color:var(--gold)}
+.mini-btn{background:var(--gold);color:#0f0f1a;border:none;border-radius:7px;font-family:var(--f);font-weight:700;font-size:.74rem;padding:.34rem .65rem;cursor:pointer;white-space:nowrap}
+.mini-btn:hover{background:#e6b01e}
+.mini-btn.gh{background:var(--s2);color:var(--tx2);border:1px solid var(--bh)}
+.mini-btn.gh:hover{color:var(--gold);border-color:var(--gold-d);background:var(--s2)}
+.sv-row{display:flex;flex-direction:column;gap:4px}
+
+/* MEMBER RATING CHIPS IN CARDS */
+.mchips{display:flex;flex-wrap:wrap;gap:3px}
+.mchip{font-size:.63rem;padding:2px 7px;border-radius:9px;font-weight:500;white-space:nowrap}
+.mchip.hi{background:var(--gbg);color:var(--green)}
+.mchip.md{background:var(--gold-bg);color:var(--gold)}
+.mchip.lo{background:var(--rbg);color:var(--red)}
+.mchip.un{background:var(--s2);color:var(--txm);border:1px dashed var(--bh)}
+
+/* RATING MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(5,5,12,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem}
+.modal{background:var(--s1);border:1px solid var(--bh);border-radius:12px;width:min(420px,100%);max-height:80vh;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.m-head b{color:var(--gold);font-size:.9rem}
+.m-close{background:none;border:none;color:var(--txm);font-size:1rem;cursor:pointer;padding:2px 6px;border-radius:4px}
+.m-close:hover{color:var(--red);background:var(--rbg)}
+.rm-row{display:flex;align-items:center;gap:8px}
+.rm-row label{flex:1;font-size:.78rem;color:var(--tx2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm-row select{width:5.2rem;flex:none}
+
+/* CLASSIFIER */
+.cls-person{font-size:.8rem;font-weight:600;color:var(--gold)}
+.cls-counter{font-family:var(--fm);font-size:.68rem;color:var(--txm)}
+.cls-title{font-size:1.05rem;font-weight:700;color:var(--tx);line-height:1.3;text-align:center}
+.cls-meta{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.cls-meta .tag{font-size:.63rem;padding:2px 7px;border-radius:9px;font-weight:500;white-space:nowrap}
+.cls-stars{display:flex;gap:.45rem;justify-content:center;font-size:2.1rem;line-height:1;user-select:none;padding:.35rem 0}
+.cls-star{color:var(--s3);cursor:pointer;transition:transform .1s,color .15s}
+.cls-star:hover{transform:scale(1.2)}
+.cls-star.on{color:var(--gold)}
+.cls-hint{font-size:.63rem;color:var(--txm);text-align:center;line-height:1.4}
+.cls-nav{display:flex;justify-content:space-between;gap:6px}
+.cls-nav .mini-btn:disabled{opacity:.35;cursor:default}
+.cls-empty{font-size:.78rem;color:var(--txm);text-align:center;line-height:1.6;padding:1rem 0}
+
 @media(max-width:680px){
   .app{grid-template-columns:1fr}
   .side{max-height:none;position:static;border-right:none;border-bottom:1px solid var(--b)}
@@ -170,6 +223,7 @@ select:focus{border-color:var(--gold)}
     <div class="pill" id="pTotal">sem coleção</div>
     <div class="pill" id="pSolo" style="display:none"></div>
     <div class="pill" id="pFamily" style="display:none"></div>
+    <div class="pill" id="pGroup" style="display:none"></div>
   </div>
 </header>
 
@@ -195,6 +249,29 @@ select:focus{border-color:var(--gold)}
       </div>
       <div class="coll-stats" id="collStats"></div>
     </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- PEOPLE -->
+  <div>
+    <div class="flbl">Perfis de jogador</div>
+    <div id="peopleList" class="pl-list"></div>
+    <div class="add-row">
+      <input type="text" id="personName" placeholder="Nome do jogador" maxlength="24">
+      <button class="mini-btn" id="addPersonBtn">＋ Perfil</button>
+    </div>
+  </div>
+
+  <!-- GROUPS -->
+  <div id="groupSec" style="display:none">
+    <div class="flbl">Grupos <span style="text-transform:none;font-weight:400">(marca perfis acima para criar)</span></div>
+    <div id="groupList" class="pl-list"></div>
+    <div class="add-row">
+      <input type="text" id="groupNameIn" placeholder="Nome do grupo" maxlength="24">
+      <button class="mini-btn gh" id="createGroupBtn">＋ Grupo</button>
+    </div>
+    <div class="best-hint">Clica num grupo para o ativar — o advisor mostra as notas desse grupo nos cards.</div>
   </div>
 
   <hr class="div">
@@ -281,6 +358,8 @@ select:focus{border-color:var(--gold)}
     <select id="sortSel">
       <option value="bgg">Rating BGG</option>
       <option value="user">Teu rating</option>
+      <option value="group">Nota do grupo</option>
+      <option value="discover">A descobrir (grupo)</option>
       <option value="rank">Rank BGG</option>
       <option value="plays">Mais jogados</option>
       <option value="time_asc">Tempo ↑</option>
@@ -289,6 +368,17 @@ select:focus{border-color:var(--gold)}
       <option value="weight_desc">Complexidade ↓</option>
       <option value="name">Nome A→Z</option>
     </select>
+  </div>
+
+  <!-- SAVE / LOAD -->
+  <div>
+    <div class="flbl">Guardar / Abrir dados</div>
+    <div class="sv-row">
+      <button class="mini-btn" id="exportBtn">💾 Guardar tudo (ficheiro)</button>
+      <button class="mini-btn gh" id="importBtn">📂 Abrir dados guardados</button>
+      <input type="file" id="importIn" accept=".json" style="display:none">
+    </div>
+    <div class="best-hint">Ficheiro .json com a coleção + perfis + grupos. Leva-o contigo para qualquer computador.</div>
   </div>
 
   <button class="btn-apply" id="applyBtn">🔍 Filtrar jogos</button>
@@ -304,6 +394,40 @@ select:focus{border-color:var(--gold)}
 </main>
 </div>
 
+<!-- RATING MODAL -->
+<div class="modal-ov" id="rateModal" style="display:none">
+  <div class="modal">
+    <div class="m-head"><b id="rmTitle"></b><button class="m-close" id="rmClose">✕</button></div>
+    <div style="font-size:.68rem;color:var(--txm)" id="rmHint"></div>
+    <div id="rmBody" style="display:flex;flex-direction:column;gap:.5rem"></div>
+    <div style="display:flex;gap:6px;justify-content:flex-end">
+      <button class="mini-btn gh" id="rmCancel">Fechar</button>
+      <button class="mini-btn" id="rmSave">Guardar notas</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSIFIER -->
+<div class="modal-ov" id="clsModal" style="display:none">
+  <div class="modal" style="position:relative">
+    <button class="m-close" id="clsClose" style="position:absolute;top:.65rem;right:.65rem" title="Fechar classifier">✕</button>
+    <div style="display:flex;align-items:baseline;gap:.5rem">
+      <span class="cls-person" id="clsPerson"></span>
+      <span class="cls-counter" id="clsCounter"></span>
+    </div>
+    <div id="clsGame" style="display:flex;flex-direction:column;gap:.6rem">
+      <div class="cls-title" id="clsTitle"></div>
+      <div class="cls-meta" id="clsMeta"></div>
+      <div class="cls-stars" id="clsStars"></div>
+      <div class="cls-hint">Clica numa estrela para guardar a nota (0–5) · clica na mesma estrela para limpar</div>
+    </div>
+    <div class="cls-nav">
+      <button class="mini-btn gh" id="clsPrev">← Anterior</button>
+      <button class="mini-btn gh" id="clsNext">Seguinte →</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
 const qsa = (s, ctx=document) => [...ctx.querySelectorAll(s)];
@@ -311,6 +435,14 @@ const qsa = (s, ctx=document) => [...ctx.querySelectorAll(s)];
 // ── STATE ──────────────────────────────────────────────────────────
 const S = {
   games: [],
+  csvName: '',
+  // People: [{id, name, ratings:{ [gameKey]:1..10 }}]
+  people: [],
+  // Groups: [{id, name, memberIds:[personId]}]
+  groups: [],
+  activeGroup: null,   // id of the active group or null
+  selPeople: new Set(),// people selected in the sidebar (for group creation)
+  rateGame: null,      // game currently open in the rating modal
   source: 'own',
   players: new Set(),
   bestOnly: false,
@@ -319,6 +451,30 @@ const S = {
   extras: new Set(),
   sort: 'bgg'
 };
+
+const LSKEY = 'bgg-advisor-data';
+const uid = () => 'id' + Math.random().toString(36).slice(2, 9);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Stable key for a game across CSV reloads (BGG object id when present, else name)
+const gameKey = g => g.id || g.name.toLowerCase();
+const personById = id => S.people.find(p => p.id === id);
+function groupMembers() {
+  const grp = S.groups.find(g => g.id === S.activeGroup);
+  if (!grp) return [];
+  return grp.memberIds.map(personById).filter(Boolean);
+}
+// {n, avg}: ratings given to this game by the active group's members
+function groupScore(g) {
+  if (!S.activeGroup) return { n: 0, avg: 0 };
+  const k = gameKey(g);
+  const vals = groupMembers().map(p => p.ratings[k]).filter(v => typeof v === 'number' && v > 0);
+  return { n: vals.length, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0 };
+}
+// how many active-group members rated this game
+function countGroupRatings(g) {
+  return groupScore(g).n;
+}
 
 // ── CSV PARSING ────────────────────────────────────────────────────
 const dropZone = $('dropZone'), fileIn = $('fileIn');
@@ -411,17 +567,21 @@ function parseCSV(text, filename) {
   }
 
   S.games = games;
+  S.csvName = filename;
   showCollLoaded(filename, games);
   applyFilters();
+  saveLocal();
 }
 
 function clearColl() {
   S.games = [];
+  S.csvName = '';
   dropZone.style.display = '';
   $('collOk').style.display = 'none';
   $('pTotal').textContent = 'sem coleção'; $('pTotal').className = 'pill';
   $('pSolo').style.display = 'none'; $('pFamily').style.display = 'none';
   $('mainArea').innerHTML = `<div class="empty"><div class="ei">🎲</div><h2>Carrega o teu CSV do BGG</h2><p>Exporta em BGG → My Collection → Export.</p></div>`;
+  saveLocal(); // perfis e grupos são mantidos
 }
 
 function showCollLoaded(filename, games) {
@@ -572,6 +732,14 @@ function applyFilters() {
     switch (S.sort) {
       case 'bgg':          return b.bggRating - a.bggRating;
       case 'user':         return b.userRating - a.userRating;
+      case 'group': {
+        const ga = groupScore(a), gb = groupScore(b);
+        return (gb.avg - ga.avg) || (gb.n - ga.n);
+      }
+      case 'discover': {
+        // menos notas do grupo primeiro, melhores ratings BGG dentro do mesmo nível
+        return (countGroupRatings(a) - countGroupRatings(b)) || b.bggRating - a.bggRating;
+      }
       case 'rank':         return a.rank - b.rank;
       case 'plays':        return b.numPlays - a.numPlays;
       case 'time_asc':     return (a.maxTime||a.minTime||999) - (b.maxTime||b.minTime||999);
@@ -592,6 +760,10 @@ function renderResults(games) {
 
   // Filter summary
   const parts = [];
+  if (S.activeGroup) {
+    const grp = S.groups.find(g => g.id === S.activeGroup);
+    if (grp) parts.push(`🏷 grupo: ${esc(grp.name)}`);
+  }
   if (S.players.size) {
     const pStr = [...S.players].sort().join('/') + ' jogadores';
     parts.push(S.bestOnly ? `★ Best at ${pStr}` : `👥 Rec. ${pStr}`);
@@ -627,16 +799,25 @@ function renderResults(games) {
   games.forEach(g => {
     const el = document.createElement('div');
     el.className = 'gc';
+    el.title = 'Clica para classificar este jogo por jogador';
+    el.addEventListener('click', () => openRateModal(g));
     el.innerHTML = buildCard(g);
     grid.appendChild(el);
   });
 }
 
 function buildCard(g) {
-  // Score
-  const score = g.userRating > 0 ? g.userRating : g.bggRating;
-  const sc = score >= 7.5 ? 'sh' : score >= 6 ? 'sm' : 'sl';
-  const slbl = g.userRating > 0 ? 'teu' : 'BGG';
+  // Score: average of the active group's member ratings when available
+  const grp = groupScore(g);
+  let score, sc, slbl;
+  if (S.activeGroup && grp.n > 0) {
+    score = grp.avg; slbl = 'grupo';
+    sc = score >= 7.5 ? 'sh' : score >= 6 ? 'sm' : 'sl';
+  } else {
+    score = g.userRating > 0 ? g.userRating : g.bggRating;
+    slbl = g.userRating > 0 ? 'teu' : 'BGG';
+    sc = score >= 7.5 ? 'sh' : score >= 6 ? 'sm' : 'sl';
+  }
 
   // Time display
   const timeStr = (() => {
@@ -677,17 +858,370 @@ function buildCard(g) {
   // Language dependence warning
   const langWarn = !g.isLangFree && g.langDep ? `<div class="gc-note">📖 ${g.langDep}</div>` : '';
 
+  // Per-member rating chips (active group only)
+  const memChips = [];
+  if (S.activeGroup) {
+    for (const p of groupMembers()) {
+      const v = p.ratings[gameKey(g)];
+      if (typeof v === 'number' && v > 0)
+        memChips.push(`<span class="mchip ${v >= 8 ? 'hi' : v >= 6 ? 'md' : 'lo'}">${esc(p.name)} ${v}</span>`);
+      else
+        memChips.push(`<span class="mchip un">${esc(p.name)} —</span>`);
+    }
+  }
+
+  const memLine = memChips.length ? `<div class="mchips">${memChips.join('')}</div>` : '';
+
   return `
     <div class="gc-top">
       <div class="gc-left">
-        <div class="gc-name">${g.name}</div>
+        <div class="gc-name">${esc(g.name)}</div>
         ${subParts.length ? `<div class="gc-sub">${subParts.map(p=>`<span>${p}</span>`).join('')}</div>` : ''}
       </div>
       ${score > 0 ? `<div class="gc-score ${sc}">${score.toFixed(1)}<sub>${slbl}</sub></div>` : ''}
     </div>
     <div class="gc-tags">${tags.join('')}</div>
+    ${memLine}
     ${langWarn}`;
 }
+
+// ── PEOPLE (PROFILES) ──────────────────────────────────────────────
+function renderPeople() {
+  const box = $('peopleList');
+  if (!S.people.length) {
+    box.innerHTML = `<div class="best-hint">Adiciona perfis para registares notas por jogador (clica num jogo no painel da direita).</div>`;
+  } else {
+    box.innerHTML = S.people.map(p => `
+      <div class="pg-row">
+        <div class="pg-chip ${S.selPeople.has(p.id) ? 'on' : ''}" data-act="ptoggle" data-id="${p.id}" title="Marcar para criar grupo">${esc(p.name)} <small>${Object.keys(p.ratings).length}★</small></div>
+        <button class="pg-x" data-act="pcls" data-id="${p.id}" title="Classificar jogos — estrelas 0–5">🎯</button>
+        <button class="pg-x" data-act="pdel" data-id="${p.id}" title="Eliminar perfil">✕</button>
+      </div>`).join('');
+  }
+  $('groupSec').style.display = S.people.length ? '' : 'none';
+  renderGroups();
+}
+
+function addPerson() {
+  const inp = $('personName');
+  const name = inp.value.trim();
+  if (!name) return;
+  if (S.people.some(p => p.name.toLowerCase() === name.toLowerCase())) { inp.value = ''; return; }
+  S.people.push({ id: uid(), name, ratings: {} });
+  inp.value = '';
+  saveLocal(); renderPeople();
+}
+
+function delPerson(id) {
+  S.people = S.people.filter(p => p.id !== id);
+  S.selPeople.delete(id);
+  S.groups.forEach(g => g.memberIds = g.memberIds.filter(m => m !== id));
+  if (S.activeGroup && !S.groups.find(g => g.id === S.activeGroup)) S.activeGroup = null;
+  saveLocal(); renderPeople(); syncGroupPill(); if (S.games.length) applyFilters();
+}
+
+// ── GROUPS ─────────────────────────────────────────────────────────
+function renderGroups() {
+  const box = $('groupList');
+  if (!box) return;
+  if (!S.groups.length) {
+    box.innerHTML = `<div class="best-hint">Ainda sem grupos. Seleciona perfis acima e cria um.</div>`;
+    return;
+  }
+  box.innerHTML = S.groups.map(g => {
+    const n = g.memberIds.length;
+    const names = g.memberIds.map(id => personById(id)?.name).filter(Boolean).join(', ');
+    return `
+      <div class="pg-row">
+        <div class="pg-chip ${S.activeGroup === g.id ? 'on' : ''}" data-act="gtoggle" data-id="${g.id}" title="${esc(names)}">${esc(g.name)} <small>${n} jugador${n !== 1 ? 'es' : ''}</small></div>
+        <button class="pg-x" data-act="gdel" data-id="${g.id}" title="Eliminar grupo">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function createGroup() {
+  const inp = $('groupNameIn');
+  const name = inp.value.trim();
+  const members = [...S.selPeople];
+  if (!members.length) { inp.placeholder = 'marca perfis primeiro!'; return; }
+  if (!name || S.groups.some(g => g.name.toLowerCase() === name.toLowerCase())) { return; }
+  S.groups.push({ id: uid(), name, memberIds: members });
+  inp.value = '';
+  S.selPeople.clear();
+  saveLocal(); renderPeople();
+}
+
+function toggleGroup(id) {
+  S.activeGroup = S.activeGroup === id ? null : id;
+  saveLocal(); renderGroups(); syncGroupPill(); if (S.games.length) applyFilters();
+}
+
+function delGroup(id) {
+  S.groups = S.groups.filter(g => g.id !== id);
+  if (S.activeGroup === id) S.activeGroup = null;
+  saveLocal(); renderGroups(); syncGroupPill(); if (S.games.length) applyFilters();
+}
+
+function syncGroupPill() {
+  const el = $('pGroup');
+  const grp = S.groups.find(g => g.id === S.activeGroup);
+  if (grp) { el.textContent = '🏷 ' + grp.name; el.className = 'pill ok'; el.style.display = ''; }
+  else el.style.display = 'none';
+}
+
+// ── SIDEBAR EVENTS (people/groups) ─────────────────────────────────
+$('addPersonBtn').addEventListener('click', addPerson);
+$('personName').addEventListener('keydown', e => { if (e.key === 'Enter') addPerson(); });
+$('createGroupBtn').addEventListener('click', createGroup);
+$('groupNameIn').addEventListener('keydown', e => { if (e.key === 'Enter') createGroup(); });
+
+$('peopleList').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  const id = e.target.closest('[data-id]')?.dataset.id;
+  if (!act || !id) return;
+  if (act === 'ptoggle') {
+    if (S.selPeople.has(id)) S.selPeople.delete(id); else S.selPeople.add(id);
+    renderPeople();
+  } else if (act === 'pdel') delPerson(id);
+  else if (act === 'pcls') openClassifier(id);
+});
+
+$('groupList').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  const id = e.target.closest('[data-id]')?.dataset.id;
+  if (!act || !id) return;
+  if (act === 'gtoggle') toggleGroup(id);
+  else if (act === 'gdel') delGroup(id);
+});
+
+// ── RATING MODAL ───────────────────────────────────────────────────
+function openRateModal(g) {
+  const ppl = S.activeGroup ? groupMembers() : S.people;
+  S.rateGame = g;
+  $('rmTitle').textContent = g.name;
+  $('rmHint').innerHTML = S.activeGroup
+    ? `Notas para o grupo ativo. Clicar fora fecha.`
+    : S.people.length
+      ? `Sem grupo ativo — a editar todos os perfis.`
+      : `Ainda não há perfis — cria-os na barra lateral.`;
+  const body = $('rmBody');
+  if (ppl.length) {
+    const k = gameKey(g);
+    body.innerHTML = ppl.map(p => {
+      const v = p.ratings[k] || 0;
+      return `<div class="rm-row">
+        <label title="${esc(p.name)}">${esc(p.name)}</label>
+        <select data-pid="${p.id}">
+          <option value="0" ${v ? '' : 'selected'}>—</option>
+          ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${v === n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('');
+  } else body.innerHTML = '';
+  $('rateModal').style.display = 'flex';
+}
+
+function closeRateModal() {
+  $('rateModal').style.display = 'none';
+  S.rateGame = null;
+}
+
+$('rmClose').addEventListener('click', closeRateModal);
+$('rmCancel').addEventListener('click', closeRateModal);
+$('rateModal').addEventListener('click', e => { if (e.target === $('rateModal')) closeRateModal(); });
+
+$('rmSave').addEventListener('click', () => {
+  const g = S.rateGame;
+  if (!g) return closeRateModal();
+  const k = gameKey(g);
+  qsa('#rmBody select[data-pid]').forEach(sel => {
+    const p = personById(sel.dataset.pid);
+    if (!p) return;
+    const v = parseInt(sel.value) || 0;
+    if (v > 0) p.ratings[k] = v; else delete p.ratings[k];
+  });
+  saveLocal(); renderPeople(); closeRateModal();
+  if (S.games.length) applyFilters();
+});
+
+// ── CLASSIFIER ─────────────────────────────────────────────────────
+// Rate games one at a time with 0–5 stars for a single person.
+// Stored internally on the 1–10 scale (stars × 2) so group averages mix cleanly.
+const cls = { pid: null, list: [], idx: 0 };
+
+function openClassifier(pid) {
+  const p = personById(pid);
+  if (!p) return;
+  cls.pid = pid;
+  cls.list = [...S.games].sort((a, b) => (b.bggRating - a.bggRating) || a.name.localeCompare(b.name));
+  cls.idx = 0;
+  renderClassifier();
+  $('clsModal').style.display = 'flex';
+}
+
+function closeClassifier() {
+  $('clsModal').style.display = 'none';
+  cls.pid = null;
+  cls.list = []; cls.idx = 0;
+  if (S.games.length) applyFilters();
+}
+
+function renderClassifier() {
+  const p = personById(cls.pid);
+  if (!p) return closeClassifier();
+  $('clsPerson').textContent = `🎯 ${p.name}`;
+  $('clsCounter').textContent = cls.list.length ? `${cls.idx + 1} / ${cls.list.length}` : '';
+
+  const n = cls.list.length;
+  $('clsPrev').disabled = !n || cls.idx === 0;
+  $('clsNext').disabled = !n || cls.idx === n - 1;
+
+  if (!n) {
+    $('clsTitle').textContent = 'Sem jogos';
+    $('clsMeta').innerHTML = '';
+    $('clsStars').innerHTML = '';
+    return;
+  }
+
+  const g = cls.list[cls.idx];
+  const key = gameKey(g);
+  const stars = (p.ratings[key] || 0) / 2;
+
+  $('clsTitle').textContent = g.name;
+
+  // Meta line (same tags as the game cards)
+  const timeStr = g.minTime > 0 && g.maxTime > g.minTime ? `${g.minTime}–${g.maxTime} min`
+                : g.maxTime > 0 ? `${g.maxTime} min` : '';
+  const recStr = g.recPlayers.length ? g.recPlayers.join(',') : `${g.minPlayers}–${g.maxPlayers}`;
+  const wb = weightBand(g.weight);
+  const wIcon = wb === 'light' ? '🟢' : wb === 'med' ? '🟡' : '🔴';
+  const meta = [];
+  if (g.year) meta.push(`<span class="tag t-b">${g.year}</span>`);
+  if (timeStr) meta.push(`<span class="tag t-t">⏱ ${timeStr}</span>`);
+  meta.push(`<span class="tag t-p">👥 ${recStr}</span>`);
+  if (g.weight > 0) meta.push(`<span class="tag t-w">${wIcon} ${g.weight.toFixed(1)}</span>`);
+  if (g.bggRating > 0) meta.push(`<span class="tag t-r">BGG ${g.bggRating.toFixed(1)}</span>`);
+  if (!g.own && g.wish) meta.push(`<span class="tag t-b">🛒 Wishlist</span>`);
+  $('clsMeta').innerHTML = meta.join('');
+
+  $('clsStars').innerHTML = [1, 2, 3, 4, 5]
+    .map(i => `<span class="cls-star ${i <= stars ? 'on' : ''}" data-i="${i}" title="${i} estrela${i !== 1 ? 's' : ''}">★</span>`)
+    .join('');
+}
+
+function clsRate(nStars) {
+  const g = cls.list[cls.idx];
+  const p = personById(cls.pid);
+  if (!g || !p) return;
+  const key = gameKey(g);
+  const cur = (p.ratings[key] || 0) / 2;
+  if (cur === nStars) delete p.ratings[key];   // click same star again → clear
+  else p.ratings[key] = nStars * 2;            // store on the 1–10 scale
+  saveLocal();                                 // also refreshes people list badges
+  renderClassifier();
+}
+
+function clsNav(d) {
+  if (!cls.list.length) return;
+  const next = cls.idx + d;
+  if (next < 0 || next >= cls.list.length) return;
+  cls.idx = next;
+  renderClassifier();
+}
+
+$('clsStars').addEventListener('click', e => {
+  const i = e.target.closest('[data-i]')?.dataset.i;
+  if (i) clsRate(parseInt(i));
+});
+$('clsPrev').addEventListener('click', () => clsNav(-1));
+$('clsNext').addEventListener('click', () => clsNav(1));
+$('clsClose').addEventListener('click', closeClassifier);
+$('clsModal').addEventListener('click', e => {
+  if (e.target === $('clsModal')) closeClassifier();
+});
+
+// Keyboard navigation while the classifier is open
+document.addEventListener('keydown', e => {
+  if ($('clsModal').style.display === 'none') return;
+  if (e.key === 'ArrowLeft')  { clsNav(-1); e.preventDefault(); }
+  if (e.key === 'ArrowRight') { clsNav(1);  e.preventDefault(); }
+  if (e.key === 'Escape')     closeClassifier();
+});
+
+// ── PERSISTENCE ────────────────────────────────────────────────────
+// Portable bundle: collection + people + groups in one JSON file.
+function bundle() {
+  return {
+    app: 'bgg-advisor',
+    version: 1,
+    savedAt: new Date().toISOString(),
+    csvName: S.csvName,
+    games: S.games,
+    people: S.people,
+    groups: S.groups
+  };
+}
+
+function restoreBundle(d) {
+  if (!d || d.app !== 'bgg-advisor') return false;
+  S.games      = Array.isArray(d.games)  ? d.games  : [];
+  S.people     = Array.isArray(d.people) ? d.people.filter(p => p && p.id && p.name).map(p => ({ id: p.id, name: p.name, ratings: p.ratings || {} })) : [];
+  S.groups     = Array.isArray(d.groups) ? d.groups.filter(g => g && g.id && g.name).map(g => ({ id: g.id, name: g.name, memberIds: (g.memberIds || []).filter(id => S.people.some(p => p.id === id)) })) : [];
+  S.csvName    = d.csvName || '';
+  S.selPeople  = new Set();
+  S.activeGroup = null;
+  renderPeople();
+  syncGroupPill();
+  if (S.games.length) {
+    showCollLoaded(S.csvName || 'coleção guardada', S.games);
+    applyFilters();
+  }
+  return true;
+}
+
+function exportSave() {
+  const blob = new Blob([JSON.stringify(bundle())], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bgg-advisor-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importSave(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      if (restoreBundle(JSON.parse(e.target.result))) saveLocal();
+      else alert('Este ficheiro não é um bundle do BGG Advisor.');
+    } catch (_) { alert('Não foi possível ler o ficheiro.'); }
+  };
+  r.readAsText(file, 'UTF-8');
+}
+
+// Autosave everywhere (collection + people + groups) so a reload keeps data.
+function saveLocal() {
+  try { localStorage.setItem(LSKEY, JSON.stringify(bundle())); }
+  catch (_) {
+    try { localStorage.setItem(LSKEY, JSON.stringify({ ...bundle(), games: [] })); } catch (_2) {}
+  }
+  renderPeople(); // refresh badge counts
+}
+
+function restoreLocal() {
+  try {
+    const d = JSON.parse(localStorage.getItem(LSKEY));
+    if (d && d.app === 'bgg-advisor') restoreBundle(d);
+  } catch (_) {}
+}
+
+$('exportBtn').addEventListener('click', exportSave);
+$('importBtn').addEventListener('click', () => $('importIn').click());
+$('importIn').addEventListener('change', () => { importSave($('importIn').files[0]); $('importIn').value = ''; });
+
+// Startup: try to restore last autosaved state before asking for a CSV.
+restoreLocal();
 </script>
 </body>
 </html>
