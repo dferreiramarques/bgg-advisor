@@ -35,3 +35,7 @@ Consulente de coleção BGG em ficheiro único (HTML + JS, sem build).
 ```
 
 As notas são guardadas por jogo usando o `objectid` do BGG (ou o nome, se faltar), por isso mantêm-se válidas mesmo após recarregar uma versão nova do CSV da coleção.
+
+## Privacidade
+
+Nada do que crias é enviado para servidores: os dados ficam no teu browser. Política de privacidade: <https://dferreiramarques.github.io/bgg-advisor/privacy.html>
